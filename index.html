@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fitness Tracker App</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 500px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    .result {
+      margin-top: 20px;
+      background: #eef5ff;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .result p {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+
+    .progress-container {
+      width: 100%;
+      background: #ddd;
+      border-radius: 20px;
+      margin-top: 15px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 20px;
+      width: 0%;
+      background: #007bff;
+      text-align: center;
+      color: white;
+      line-height: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Fitness Tracker</h1>
+
+    <input type="number" id="steps" placeholder="Enter Steps Walked">
+    <input type="number" id="water" placeholder="Enter Water Intake (Litres)">
+    <input type="number" id="calories" placeholder="Enter Calories Burned">
+
+    <button onclick="trackFitness()">Track Progress</button>
+
+    <div class="result" id="result" style="display:none;">
+      <p><strong>Steps:</strong> <span id="showSteps"></span></p>
+      <p><strong>Water Intake:</strong> <span id="showWater"></span> L</p>
+      <p><strong>Calories Burned:</strong> <span id="showCalories"></span> kcal</p>
+
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function trackFitness() {
+      let steps = document.getElementById("steps").value;
+      let water = document.getElementById("water").value;
+      let calories = document.getElementById("calories").value;
+
+      if (steps === "" || water === "" || calories === "") {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      document.getElementById("result").style.display = "block";
+
+      document.getElementById("showSteps").innerText = steps;
+      document.getElementById("showWater").innerText = water;
+      document.getElementById("showCalories").innerText = calories;
+
+      // Progress based on 10,000 steps goal
+      let progress = (steps / 10000) * 100;
+
+      if (progress > 100) {
+        progress = 100;
+      }
+
+      let progressBar = document.getElementById("progressBar");
+
+      progressBar.style.width = progress + "%";
+      progressBar.innerText = Math.round(progress) + "%";
+    }
+  </script>
+
+</body>
+</html>
